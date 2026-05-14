@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Infernutik Hontzuriak · Txapeldunak 2025–26</title>
+<meta name="description" content="Web conmemorativa de Berangoko Hontzuriak — Campeones de la Final Four 2025–26." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:    "#080808",
+          coal:   "#0d0d0d",
+          soot:   "#141414",
+          court:  "#1c1c1c",
+          bone:   "#F4F1EA",
+          ember:  "#FF4D00",
+          blood:  "#B31312",
+          gold:   "#D8A83F",
+          golddk: "#8a6a1f",
+        },
+        fontFamily: {
+          poster:   ["Anton",        "Impact", "sans-serif"],
+          display:  ["Archivo Black","sans-serif"],
+          cond:     ["Bebas Neue",   "sans-serif"],
+          body:     ["Inter",        "system-ui","sans-serif"],
+          mono:     ["JetBrains Mono","ui-monospace","monospace"],
+        },
+      }
+    }
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background: #080808;
+    color: #F4F1EA;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* film grain */
+  .grain::after {
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+  }
+  .grain-fixed::before {
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.05; z-index:60; mix-blend-mode:overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  /* scanlines for scoreboard */
+  .scan {
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px);
+  }
+  /* champion gold shimmer */
+  .gold-text {
+    background: linear-gradient(180deg, #f1d77a 0%, #D8A83F 45%, #8a6a1f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ember-text {
+    background: linear-gradient(180deg, #ffb072 0%, #FF4D00 55%, #8a1a00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* hairline divider with ember tip */
+  .hairline {
+    height:1px; background: linear-gradient(90deg, transparent, rgba(244,241,234,.4), transparent);
+  }
+  /* fade-in on scroll */
+  .reveal { opacity:0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity:1; transform: none; }
+  /* funko card pedestal */
+  .pedestal {
+    background: radial-gradient(60% 80% at 50% 0%, rgba(216,168,63,.10), transparent 60%), #0d0d0d;
+    border: 1px solid rgba(244,241,234,.07);
+  }
+  .pedestal:hover { border-color: rgba(216,168,63,.45); }
+  .pedestal:hover .funko-img { transform: translateY(-6px) scale(1.03); }
+  .funko-img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+
+  /* hero typography */
+  .stroke-bone {
+    -webkit-text-stroke: 1px rgba(244,241,234,.85);
+    color: transparent;
+  }
+  .stroke-bone-thick {
+    -webkit-text-stroke: 2px rgba(244,241,234,.9);
+    color: transparent;
+  }
+
+  /* big number for matches */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* hide native scrollbar in horizontal carousels */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* gold rule */
+  .gold-rule {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #D8A83F 30%, #D8A83F 70%, transparent);
+  }
+
+  /* image protective overlay */
+  .img-darken { background: linear-gradient(180deg, rgba(8,8,8,0) 30%, rgba(8,8,8,.85)); }
+
+  /* TXAPELDUNAK arch text */
+  .arch {
+    letter-spacing: .08em;
+  }
+
+  /* gallery hover */
+  .gal-tile { overflow: hidden; position: relative; }
+  .gal-tile img { transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .9s; filter: saturate(.85) contrast(1.05); }
+  .gal-tile:hover img { transform: scale(1.05); filter: saturate(1) contrast(1.1); }
+
+  .tag-pill {
+    border: 1px solid rgba(216,168,63,.35);
+    color: #D8A83F;
+    background: rgba(216,168,63,.05);
+  }
+
+  /* ticker */
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker { animation: tick 60s linear infinite; }
+
+  /* subtle red glow */
+  .ember-glow { box-shadow: 0 0 0 1px rgba(255,77,0,.25), 0 30px 80px -20px rgba(255,77,0,.25); }
+  .gold-glow  { box-shadow: 0 0 0 1px rgba(216,168,63,.35), 0 30px 80px -20px rgba(216,168,63,.25); }
+</style>
+</head>
+<body class="grain-fixed">
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="src/data.jsx"></script>
+<script type="text/babel" src="src/components.jsx"></script>
+<script type="text/babel" src="src/components2.jsx"></script>
+<script type="text/babel" src="src/components3.jsx"></script>
+<script type="text/babel" src="src/app.jsx"></script>
+
+</body>
+</html>
