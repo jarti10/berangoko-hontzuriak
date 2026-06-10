@@ -1,0 +1,25 @@
+node_modules/
+dist/
+dist-ssr/
+build/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vite/
+coverage/
+
+# Capacitor / Android
+android/.gradle/
+android/app/build/
+android/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# IDE and local tooling
+.vscode/
+.idea/
+.claude/

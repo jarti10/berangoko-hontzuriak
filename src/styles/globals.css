@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --team-primary: #080808;
+  --team-secondary: #F4F1EA;
+  --team-accent: #FF4D00;
+  --team-gold: #D8A83F;
+  --status-available: #22c55e;
+  --status-unavailable: #ef4444;
+  --status-doubt: #facc15;
+  --status-pending: #9ca3af;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html, body {
+  overscroll-behavior: none;
+  background-color: var(--team-primary);
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+}
+
+#root {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}

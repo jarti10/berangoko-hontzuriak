@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HontzApp</string>
+    <string name="title_activity_main">HontzApp</string>
+    <string name="package_name">ai.artitech.hontzapp</string>
+    <string name="custom_url_scheme">ai.artitech.hontzapp</string>
+</resources>
